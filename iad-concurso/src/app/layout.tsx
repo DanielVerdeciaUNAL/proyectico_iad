@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible, Crimson_Pro } from "next/font/google";
+import { Atkinson_Hyperlegible, Saira } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "@/styles/tokens.css";
+import { Escenario } from "@/components/escena/Escenario";
 import { Providers } from "./providers";
 
-const crimsonPro = Crimson_Pro({
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
+const saira = Saira({
   subsets: ["latin"],
+  axes: ["wdth"],
   variable: "--font-heading",
 });
 
@@ -25,9 +25,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${crimsonPro.variable} ${atkinson.variable}`}>
+    <html lang="es" className={`${saira.variable} ${atkinson.variable}`}>
       <body>
-        <Providers>{children}</Providers>
+        <Escenario>
+          <Providers>{children}</Providers>
+        </Escenario>
       </body>
     </html>
   );
