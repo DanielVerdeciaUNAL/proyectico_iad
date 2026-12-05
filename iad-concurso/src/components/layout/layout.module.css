@@ -1,0 +1,277 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.marca {
+  margin: 0;
+  font-family: var(--font-heading), serif;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.nombreModelo {
+  flex: 1;
+  max-width: 420px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.pasos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  list-style: none;
+}
+
+.paso {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: border-color 200ms, color 200ms;
+}
+
+.paso:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.paso[aria-current="step"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.numero {
+  font-weight: 700;
+}
+
+.cuerpo {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 24px;
+  padding: 24px;
+}
+
+.tarjeta {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.tarjeta > :first-child {
+  margin-top: 0;
+}
+
+.secundario {
+  color: var(--muted);
+}
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 200ms;
+}
+
+.boton:hover {
+  border-color: var(--accent);
+}
+
+.boton[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (max-width: 800px) {
+  .cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .tarjeta {
+    padding: 16px;
+  }
+
+  .pasos,
+  .encabezado,
+  .pie {
+    padding-inline: 16px;
+  }
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.errorEncabezado {
+  flex-basis: 100%;
+}
+
+.paso[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ancho {
+  grid-column: 1 / -1;
+}
+
+.lateral {
+  display: grid;
+  gap: 24px;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.medidor {
+  position: relative;
+  height: 10px;
+  margin: 12px 0;
+  border-radius: 5px;
+  background: var(--border);
+}
+
+.medidor div {
+  height: 100%;
+  border-radius: 5px;
+}
+
+.limite {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background: var(--text);
+}
+
+.guia {
+  margin: 0;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.guiaVacia {
+  color: var(--muted);
+}
+
+.guiaCabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.guiaCabeza h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.guiaPasos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guiaPasos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.guiaPasos a:hover {
+  border-color: var(--accent);
+}
+
+.guiaPasos a[aria-current="step"] {
+  border-color: var(--warning);
+  color: var(--warning);
+  font-weight: 700;
+}
+
+.guiaPasos a.guiaHecho {
+  color: var(--ok);
+}
+
+.guiaCambiar {
+  margin-left: auto;
+  font-size: 0.875rem;
+}
+
+.guiaTexto {
+  max-width: 900px;
+  margin: 8px 0 0;
+}
+
+.guiaFin {
+  color: var(--ok);
+}
+
+@media (max-width: 800px) {
+  .guia {
+    padding-inline: 16px;
+  }
+}
+
+.marcaEnlace {
+  color: inherit;
+  text-decoration: none;
+}
